@@ -1,0 +1,8 @@
+{
+  "name": "acceptance signal",
+  "source": "test fixture",
+  "units": "fictional units",
+  "frequency": "monthly",
+  "market_timezone": "America/New_York",
+  "retrieved_at": "2026-12-10T04:20:56.777491+00:00"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "acceptance target",
+  "source": "test fixture",
+  "units": "USD",
+  "frequency": "daily",
+  "market_timezone": "America/New_York",
+  "retrieved_at": "2026-12-10T04:20:56.787146+00:00"
+}

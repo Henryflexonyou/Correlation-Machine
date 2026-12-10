@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Quant Workbench</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Oddsignal Lab home">
+      <span class="brand-mark" aria-hidden="true"><span></span><i></i></span>
+      <span>oddsignal<span class="brand-period">.</span><small>THE LOCAL RESEARCH LAB</small></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="#series">Your data</a>
+      <a href="#research">Experiment bench</a>
+      <a href="#results">Receipts</a>
+    </nav>
+    <div id="health" class="status"><span class="status-dot"></span> CONNECTING</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE ODD. A LOT MORE RIGOROUS.</p>
+        <h1>Weird data.<br><em>Good questions.</em></h1>
+        <p class="hero-lede">Bring any measurable signal. Pair it with a market. Find out what moved together—and whether the timestamp let you trade it.</p>
+        <div class="hero-actions"><a class="hero-cta" href="#series">Make an experiment <span aria-hidden="true">↓</span></a><span class="local-note"><span>●</span> YOUR FILES STAY ON THIS MACHINE</span></div>
+        <p class="warning"><b>Fixture facts:</b> the bundled audience counts and prices are invented examples, not real One Piece ratings or market history.</p>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a curious signal creature checking a chart">
+        <div class="art-label">ODD SIGNAL CLUB <span>№ 001</span></div>
+        <svg class="signal-creature" viewBox="0 0 360 270" role="img" aria-labelledby="creature-title">
+          <title id="creature-title">A cheerful little signal creature looking at a market chart</title>
+          <path d="M37 196c-18-41 9-102 55-117 21-7 32-37 70-41 30-3 42 21 68 20 48-1 88 34 92 81 4 43-24 93-72 105-62 15-187 12-213-48Z" fill="#c6ff56"/>
+          <path d="M157 47c1-21 7-30 20-34 10-3 20 1 24 11" fill="none" stroke="#351c64" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="204" cy="24" r="13" fill="#ff7448" stroke="#351c64" stroke-width="6"/>
+          <ellipse cx="176" cy="145" rx="86" ry="78" fill="#fff9ee" stroke="#351c64" stroke-width="7"/>
+          <ellipse cx="151" cy="139" rx="10" ry="14" fill="#351c64"/>
+          <ellipse cx="204" cy="139" rx="10" ry="14" fill="#351c64"/>
+          <path d="M162 169c12 13 29 13 41-1" fill="none" stroke="#351c64" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="132" cy="162" r="8" fill="#ffb098"/><circle cx="223" cy="162" r="8" fill="#ffb098"/>
+          <path d="M93 100 76 72l36 9m145 5 27-25-3 41" fill="#c6ff56" stroke="#351c64" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M106 219c15 20 45 31 71 33m56-5c13-4 23-10 33-20" fill="none" stroke="#351c64" stroke-width="7" stroke-linecap="round"/>
+          <path d="m285 95 8-18m14 36 19-4m-268 9-19-9" stroke="#fff9ee" stroke-width="6" stroke-linecap="round"/>
+          <path d="m42 145 8 8 8-8-8-8Zm275 58 7 7 7-7-7-7Z" fill="#ff7448"/>
+          <rect x="244" y="146" width="72" height="48" rx="10" fill="#7355ee" stroke="#351c64" stroke-width="5"/>
+          <path d="m255 181 12-13 11 7 17-19" fill="none" stroke="#fff9ee" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="293" cy="156" r="4" fill="#c6ff56"/>
+        </svg>
+        <div class="art-sticker sticker-top">SIGNAL FOUND?</div>
+        <div class="art-sticker sticker-bottom"><span>01</span> CHECK THE RELEASE TIME</div>
+      </div>
+    </section>
+
+    <section id="series" class="panel panel-series">
+      <div class="section-title"><span>01</span><div><p class="section-kicker">GATHER YOUR INGREDIENTS</p><h2>Pick your two ingredients</h2><p>One signal. One market. Coverage, release history, gaps, and provenance travel with each series.</p></div></div>
+      <div class="grid two">
+        <label>Signal series<select id="signal"></select></label>
+        <label>Market / target series<select id="target"></select></label>
+      </div>
+      <div id="coverage" class="coverage-grid"></div>
+      <details class="add-data">
+        <summary>Import CSV / Parquet or fetch market history</summary>
+        <div class="grid two">
+          <div class="subpanel">
+            <h3>Import a local file</h3>
+            <p>Preview columns, then map observation date, numeric value, and optional publication time.</p>
+            <input id="uploadFile" type="file" accept=".csv,.parquet,.pq">
+            <button id="previewUpload" class="secondary">Preview file</button>
+            <div id="mapping"></div>
+          </div>
+          <div class="subpanel">
+            <h3>Fetch daily index history from FRED</h3>
+            <p>Public CSV download; no credential required. The bundled connector fetches FRED's US S&amp;P 500 price index series.</p>
+            <div class="grid two">
+              <label>Market<select id="market"></select></label>
+              <label>FRED series ID<input id="symbol" value="SP500" placeholder="SP500"></label>
+            </div>
+            <button id="fetchMarket" class="secondary">Fetch available FRED history</button>
+            <p class="fine">The FRED series begins in Dec 2016, has close-only values, and is a non-tradable price index—not an ETF or total-return series. Japan, Korea, and Singapore are available via mapped uploads in this version.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="research" class="panel panel-research">
+      <div class="section-title"><span>02</span><div><p class="section-kicker">SET THE RULES BEFORE YOU PEEK</p><h2>Build the experiment</h2><p>Every release counts once. Carrying a monthly reading across daily bars does not magically make more evidence.</p></div></div>
+      <div class="grid four">
+        <label>Strategy<select id="strategy"><option value="external_signal">External signal threshold</option><option value="buy_and_hold">Buy and hold</option><option value="moving_average">Moving average</option></select></label>
+        <label>Signal transformation<select id="signalTransform"><option value="level">Level</option><option value="change" selected>Change</option><option value="pct_change">Percentage change</option><option value="returns">Returns</option></select></label>
+        <label>Target transformation<select id="targetTransform"><option value="returns" selected>Forward returns</option><option value="level">Level at horizon</option><option value="change">Change over horizon</option><option value="pct_change">Percentage change over horizon</option></select></label>
+        <label>Lag (market sessions)<input id="lag" type="number" value="0"></label>
+        <label>Forecast horizon (sessions)<input id="horizon" type="number" min="1" value="1"></label>
+        <label>Rolling window (releases)<input id="rollingWindow" type="number" min="2" value="6"></label>
+        <label>Rule threshold<input id="threshold" type="number" step="any" value="0"></label>
+        <label>Threshold fitting<select id="thresholdMode"><option value="manual">Manual threshold</option><option value="training_median">Fit median on in-sample releases</option></select></label>
+        <label>Moving-average window<input id="maWindow" type="number" min="2" value="5"></label>
+        <label>Fixed quantity<input id="quantity" type="number" min="0.000001" step="any" value="1"></label>
+        <label>Initial cash<input id="cash" type="number" min="1" step="any" value="10000"></label>
+        <label>Fee (bps per fill)<input id="fees" type="number" min="0" step="any" value="0"></label>
+        <label>Slippage (bps per fill)<input id="slippage" type="number" min="0" step="any" value="0"></label>
+        <label>Risk-free rate (annual %)<input id="riskFree" type="number" step="any" value="0"></label>
+        <label>Experiment start<input id="startDate" type="date"></label>
+        <label>Experiment end<input id="endDate" type="date"></label>
+        <label>In-sample end<input id="inSampleEnd" type="date"></label>
+        <label>Out-of-sample start<input id="outSampleStart" type="date"></label>
+        <label class="check"><input id="shorting" type="checkbox"> Allow short positions</label>
+        <label class="check"><input id="walkForward" type="checkbox"> Walk-forward median threshold</label>
+      </div>
+      <div class="actions run-actions"><button id="run" class="primary">Run the experiment <span aria-hidden="true">↗</span></button><button id="export" class="secondary" disabled>Download the receipts</button><span id="runStatus"></span></div>
+      <div class="actions"><label>Saved experiment<select id="savedExperiment"><option value="">No saved runs yet</option></select></label><button id="loadSaved" class="secondary">Load saved run</button></div>
+      <div id="warnings" class="warnings"></div>
+      <div id="summary" class="metric-grid"></div>
+      <div id="periodSummary" class="metric-grid"></div>
+    </section>
+
+    <section id="results" class="panel hidden">
+      <div class="section-title"><span>03</span><div><p class="section-kicker">SHOW YOUR WORK</p><h2>Here are the receipts</h2><p id="runInfo"></p></div></div>
+      <div class="chart-grid">
+        <div class="chartbox"><h3>Native timelines (indexed to first point)</h3><canvas id="timeline" width="900" height="250"></canvas></div>
+        <div class="chartbox"><h3>Paired releases: signal vs forward target</h3><canvas id="scatter" width="600" height="250"></canvas></div>
+        <div class="chartbox"><h3>Rolling correlation by released observation</h3><canvas id="rolling" width="900" height="220"></canvas></div>
+        <div class="chartbox"><h3>Lead / lag view (negative lags can be look-ahead)</h3><canvas id="lagChart" width="600" height="220"></canvas></div>
+        <div class="chartbox wide"><h3>Strategy and benchmark equity</h3><canvas id="equity" width="1100" height="280"></canvas></div>
+      </div>
+      <div class="grid two tables">
+        <div><h3>Paired observations <span id="pairCount" class="fine"></span></h3><div class="table-wrap"><table id="pairs"></table></div></div>
+        <div><h3>Trade ledger <span class="fine">Select a row to inspect the exact release and fill.</span></h3><div class="table-wrap"><table id="trades"></table></div><pre id="tradeDetail" class="detail">Select a trade row.</pre></div>
+      </div>
+      <details><summary>Run manifest and assumptions</summary><pre id="manifest"></pre></details>
+    </section>
+    <footer>All uploads, saved experiments, and exports remain in this project folder under ignored local-data paths. Review source, market coverage, timestamps, and assumptions before interpreting results.</footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

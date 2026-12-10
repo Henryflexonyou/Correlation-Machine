@@ -1,0 +1,55 @@
+{
+  "experiment_id": "20cf98f25e80",
+  "created_at": "2026-12-10T04:49:36.673215+00:00",
+  "code_version": "0.1.0",
+  "engine_sha256": "9029d6233f499f8e0d0eec310852b8523670701f19d1685269f5e8f842c5e042",
+  "requirements_sha256": "67d63c23cf542eb0b80c6d7c3ca6ca10c4f53283c53d9e78c270aca88cf84e2f",
+  "data": [
+    {
+      "id": "synthetic_audience",
+      "data_sha256": "5c1d53bbfacd190a8c9d0b4b358c47d86ac399bc5cb3ae91ca01e40f82639f73",
+      "source_file_sha256": null,
+      "source": "Bundled synthetic fixture",
+      "units": "fictional audience units",
+      "retrieved_at": null,
+      "instrument_label": null,
+      "release_history": "Known fixture release timestamps; January 2024 observation first published 2024-02-15 at 18:00 America/New_York, after the US regular-session close."
+    },
+    {
+      "id": "fixture_us_prices",
+      "data_sha256": "62bc6cbc2aa33e8eafccf5d371ef0038fcb63ac8815f1ab58d2eea1d008ce521",
+      "source_file_sha256": null,
+      "source": "Bundled synthetic fixture",
+      "units": "USD per fictional price unit",
+      "retrieved_at": null,
+      "instrument_label": "Synthetic daily price fixture; neither an index nor a tradable security; price-only, not total return.",
+      "release_history": null
+    }
+  ],
+  "strategy_parameters": {
+    "signal_id": "synthetic_audience",
+    "target_id": "fixture_us_prices",
+    "strategy": "external_signal",
+    "signal_transform": "change",
+    "target_transform": "returns",
+    "lag": 0,
+    "horizon": 1,
+    "rolling_window": 6,
+    "threshold": 0,
+    "threshold_mode": "manual",
+    "moving_average_window": 5,
+    "fixed_quantity": 1,
+    "initial_cash": 10000,
+    "fee_bps": 0,
+    "slippage_bps": 0,
+    "risk_free_rate": 0,
+    "allow_short": false,
+    "start_date": null,
+    "end_date": null,
+    "in_sample_end": null,
+    "out_sample_start": null,
+    "walk_forward": false,
+    "symbol": "Synthetic daily price fixture; neither an index nor a tradable security; price-only, not total return."
+  },
+  "execution_settings": null
+}

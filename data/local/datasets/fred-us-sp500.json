@@ -1,0 +1,19 @@
+{
+  "name": "S&P 500 daily price index (FRED)",
+  "source": "Federal Reserve Bank of St. Louis FRED",
+  "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500",
+  "series_url": "https://fred.stlouisfed.org/series/SP500",
+  "retrieved_at": "2026-12-10T04:17:34.358758+00:00",
+  "market": "US",
+  "market_name": "United States",
+  "market_timezone": "America/New_York",
+  "currency": "USD",
+  "instrument_label": "S&P 500 price index \u00b7 index level \u00b7 price-only, not total return \u00b7 USD index points \u00b7 not directly tradable",
+  "instrument_type": "Index (not directly tradable)",
+  "units": "USD-denominated index points",
+  "frequency": "daily sessions",
+  "availability": "FRED daily close series has no historical release/vintage timestamp in this connector; trading assumes observation-date end and a close-as-open proxy.",
+  "open_is_close_proxy": true,
+  "earliest_source_coverage": "2016-12-12",
+  "latest_source_observation": "2026-12-08"
+}

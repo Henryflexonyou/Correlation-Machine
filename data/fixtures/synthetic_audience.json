@@ -1,0 +1,10 @@
+{
+  "name": "Synthetic monthly audience (fictional)",
+  "description": "Invented audience-count observations for the reproducible release-time acceptance example; not actual One Piece ratings.",
+  "source": "Bundled synthetic fixture",
+  "units": "fictional audience units",
+  "geography": "Japan (illustrative only)",
+  "frequency": "monthly",
+  "market_timezone": "America/New_York",
+  "release_history": "Known fixture release timestamps; January 2024 observation first published 2024-02-15 at 18:00 America/New_York, after the US regular-session close."
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Synthetic US daily market prices",
+  "description": "Invented daily open and close prices for timing and regression tests; not actual market history.",
+  "source": "Bundled synthetic fixture",
+  "units": "USD per fictional price unit",
+  "geography": "United States",
+  "frequency": "daily sessions",
+  "market": "US",
+  "market_timezone": "America/New_York",
+  "currency": "USD",
+  "instrument_label": "Synthetic daily price fixture; neither an index nor a tradable security; price-only, not total return."
+}
